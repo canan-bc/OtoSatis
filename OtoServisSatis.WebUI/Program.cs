@@ -45,11 +45,11 @@ app.MapControllerRoute(
 
 
 // Ensure database is created and migrations are applied at startup
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-    db.Database.Migrate();
-}
-
+// Geçici olarak yorum satırına alındı - migration oluşturulduktan sonra tekrar aktif edilecek
+// using (var scope = app.Services.CreateScope())
+// {
+//     var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+//     db.Database.Migrate();
+// }
 
 app.Run();

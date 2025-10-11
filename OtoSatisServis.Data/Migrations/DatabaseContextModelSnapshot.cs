@@ -38,12 +38,13 @@ namespace OtoSatisServis.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int?>("MarkaId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Markaıd")
+                    b.Property<string>("MarkaId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("MarkaId1")
+                        .HasColumnType("int");
 
                     b.Property<int>("ModelYili")
                         .HasColumnType("int");
@@ -66,7 +67,7 @@ namespace OtoSatisServis.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MarkaId");
+                    b.HasIndex("MarkaId1");
 
                     b.ToTable("Araclar");
                 });
@@ -135,6 +136,7 @@ namespace OtoSatisServis.Data.Migrations
 
                     b.Property<string>("Adi")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
@@ -176,6 +178,7 @@ namespace OtoSatisServis.Data.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("TcNo")
+                        .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("nvarchar(11)");
 
@@ -200,6 +203,7 @@ namespace OtoSatisServis.Data.Migrations
 
                     b.Property<string>("Adi")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
@@ -305,7 +309,7 @@ namespace OtoSatisServis.Data.Migrations
                 {
                     b.HasOne("OtoServisSatis.Entities.Marka", "Marka")
                         .WithMany()
-                        .HasForeignKey("MarkaId");
+                        .HasForeignKey("MarkaId1");
 
                     b.Navigation("Marka");
                 });

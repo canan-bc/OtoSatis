@@ -11,13 +11,18 @@ namespace OtoServisSatis.Entities
     public class Musteri:IEntity
     {
         public int Id { get; set; }
+        [Display(Name = "Araç NO")]
         public int AracId { get; set; }
         [StringLength(50)]
+        [Display(Name = "Adı"), Required(ErrorMessage = "{0}Boş Bırakılamaz")]
         public string Adi { get; set; }
         [StringLength(50)]
+        [Display(Name = "Soyadi"), Required(ErrorMessage = "{0}Boş Bırakılamaz")]
         public string Soyadi { get; set; }
         [StringLength(11)]
+        [Display(Name = "T.C.Numarası"), Required(ErrorMessage = "{0}Boş Bırakılamaz")]
         public string? TcNo { get; set; }
+        [Display(Name = "Email")]
         public string Email { get; set; }
         [StringLength(500)]
         public string? Adres { get; set; }

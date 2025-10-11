@@ -32,19 +32,10 @@ namespace OtoSatisServis.Data
            modelBuilder.Entity<Marka>().Property(Marka => Marka.Adi).IsRequired().HasColumnType("nvarchar(50)");
            modelBuilder.Entity<Rol>().Property(Rol => Rol.Adi).IsRequired().HasColumnType("nvarchar(50)");
 
-            modelBuilder.Entity<Rol>().HasData(new Kullanici
+            modelBuilder.Entity<Rol>().HasData(new Rol
             {
                 Id = 1,
-                Adi = "Admin",
-                Sifre = "123",
-                RolId = 1,
-                AktifMi = true,
-                EklemeTarihi = DateTime.Now,
-                Email="a@a.com",
-                KullaniciAdi = "admin",
-                Telefon = "05458763447"
-
-
+                Adi = "Admin"
             });
             base.OnModelCreating(modelBuilder); 
         }

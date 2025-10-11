@@ -12,7 +12,7 @@ namespace OtoServisSatis.Entities
     {
         public int Id { get; set; }
         [StringLength(50)]
-        [Display(Name = "Adı")]
+        [Display(Name = "Adı"), Required(ErrorMessage = "{0}Boş Bırakılamaz")]
         public string Adi { get; set; }
         [StringLength(50),  Required(ErrorMessage ="{0}Boş Bırakılamaz")]
 
@@ -29,7 +29,7 @@ namespace OtoServisSatis.Entities
         public bool AktifMi { get; set; }
         [Display(Name ="Ekleme Tarihi"),ScaffoldColumn(false)]
         public DateTime? EklemeTarihi { get; set; }=DateTime.Now;
-       [ Display(Name = "Kullanıcı Rolü"),Required(ErrorMessage = "{0}Boş Bırakılamaz")]
+        [ Display(Name = "Kullanıcı Rolü"),Required(ErrorMessage = "{0}Boş Bırakılamaz")]
         public int RolId { get; set; }
         [Display(Name = "Kullanıcı Rolü")]
         public Rol? Rol { get; set; } 
