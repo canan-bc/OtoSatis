@@ -38,12 +38,7 @@ namespace OtoSatisServis.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("MarkaId")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<int?>("MarkaId1")
+                    b.Property<int>("MarkaId")
                         .HasColumnType("int");
 
                     b.Property<int>("ModelYili")
@@ -54,20 +49,32 @@ namespace OtoSatisServis.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("Notlar")
-                        .HasColumnType("int");
+                    b.Property<string>("Notlar")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Renk")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("Resim1")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Resim2")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Resim3")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<bool>("SatistaMi")
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MarkaId1");
+                    b.HasIndex("MarkaId");
 
                     b.ToTable("Araclar");
                 });
@@ -124,6 +131,21 @@ namespace OtoSatisServis.Data.Migrations
                     b.HasIndex("RolId");
 
                     b.ToTable("Kullanicilar");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Adi = "Admin",
+                            AktifMi = true,
+                            EklemeTarihi = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "a@a.com",
+                            KullaniciAdi = "admin",
+                            RolId = 1,
+                            Sifre = "123",
+                            Soyadi = "User",
+                            Telefon = "05458763447"
+                        });
                 });
 
             modelBuilder.Entity("OtoServisSatis.Entities.Marka", b =>
@@ -305,11 +327,46 @@ namespace OtoSatisServis.Data.Migrations
                     b.ToTable("Servisler");
                 });
 
+            modelBuilder.Entity("OtoServisSatis.Entities.Slider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Link")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Resim")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Slider");
+                });
+
             modelBuilder.Entity("OtoServisSatis.Entities.Arac", b =>
                 {
                     b.HasOne("OtoServisSatis.Entities.Marka", "Marka")
                         .WithMany()
-                        .HasForeignKey("MarkaId1");
+                        .HasForeignKey("MarkaId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
                     b.Navigation("Marka");
                 });

@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -21,6 +21,27 @@
   <ItemGroup>
     <Folder Include="Areas\Admin\Data\" />
     <Folder Include="Areas\Admin\Models\" />
+    <Folder Include="wwwroot\Admin\startbootstrap-sb-admin-gh-pages\assets\img\" />
+    <Folder Include="wwwroot\Img\Cars\" />
+    <Folder Include="wwwroot\Img\Slider\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exclude accidentally duplicated source trees inside the WebUI project directory -->
+    <Compile Remove="OtoServisSatis.WebUI\**\*.cs" />
+    <Compile Remove="OtoSatisServis.Data\**\*.cs" />
+    <Compile Remove="OtoServiceSatis.Entities\**\*.cs" />
+    <Compile Remove="OtoServisSatis.Service\**\*.cs" />
+
+    <Content Remove="OtoServisSatis.WebUI\**\*" />
+    <Content Remove="OtoSatisServis.Data\**\*" />
+    <Content Remove="OtoServiceSatis.Entities\**\*" />
+    <Content Remove="OtoServisSatis.Service\**\*" />
+
+    <None Remove="OtoServisSatis.WebUI\**\*" />
+    <None Remove="OtoSatisServis.Data\**\*" />
+    <None Remove="OtoServiceSatis.Entities\**\*" />
+    <None Remove="OtoServisSatis.Service\**\*" />
   </ItemGroup>
 
 </Project>

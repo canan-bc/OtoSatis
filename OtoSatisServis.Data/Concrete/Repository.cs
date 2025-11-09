@@ -25,8 +25,6 @@ namespace OtoSatisServis.Data.Concrete
         }
 
 
-
-
         public void Add(T entity)
         {
             _dbSet.Add(entity);
@@ -82,9 +80,9 @@ namespace OtoSatisServis.Data.Concrete
             return _dbSet.FirstOrDefaultAsync(expression);
         }
 
-        public int Save()
+        public void Save()
         {
-            return _context.SaveChanges();
+            _context.SaveChanges();
         }
 
         public async Task<int> SaveAsync()
@@ -97,10 +95,7 @@ namespace OtoSatisServis.Data.Concrete
             _context.Update(entity);
         }
 
-        void IRepository<T>.Save()
-        {
-            throw new NotImplementedException();
-        }
+        
     }
 
 }

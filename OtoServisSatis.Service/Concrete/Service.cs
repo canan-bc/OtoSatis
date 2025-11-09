@@ -20,5 +20,24 @@ namespace OtoServisSatis.Service.Concrete
 
         }
 
+        public async Task<string?> DeleteAsync(int id)
+        {
+            try
+            {
+                var entity = await FindAsync(id);
+                if (entity != null)
+                {
+                    Delete(entity);
+                    await SaveAsync();
+                    return null; // Success
+                }
+                return "Entity not found";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
     }
 }

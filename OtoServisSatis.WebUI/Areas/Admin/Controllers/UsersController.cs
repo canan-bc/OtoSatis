@@ -1,4 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,6 +11,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
 {
 
     [Area("Admin")]
+    [Authorize]
     public class UsersController : Controller
     {
         private readonly IService<Kullanici> _service;
@@ -23,7 +26,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
         // GET: UsersController/Details/5
 
 
-        public async Task< ActionResult> IndexAsync()
+        public async Task<ActionResult> Index()
         {
             var model =await _service.GetAllAsync();
             return View(model);
@@ -45,14 +48,14 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
         // POST: UsersController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> CreateAsync(Kullanici kullanici)
+        public async Task<ActionResult> Create(Kullanici kullanici)
         {
             if (ModelState.IsValid)
             {
                 try
-                {
-                   await _service.AddAsync(kullanici);
-                   await  _service.SaveAsync();
+                    {
+                    await _service.AddAsync(kullanici);
+                    await _service.SaveAsync();
                     return RedirectToAction(nameof(Index));
                 }
                 catch
@@ -66,7 +69,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
    
 
         // GET: UsersController/Edit/5
-        public async Task<ActionResult> EditAsync(int id)
+        public async Task<ActionResult> Edit(int id)
         {
             var model = await _service.FindAsync(id);
             ViewBag.RolId = new SelectList(await _serviceRol.GetAllAsync(), "Id", "Adi");
@@ -76,19 +79,36 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
         // POST: UsersController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> EditAsync(int id, Kullanici kullanici)
+        public async Task<ActionResult> Edit(int id, Kullanici kullanici)
         {
             if (ModelState.IsValid)
             {
                 try
                 {
-                     _service.Update(kullanici);
+                    // Mevcut entity'yi bul
+                    var existing = await _service.FindAsync(id);
+                    if (existing == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Property'leri güncelle
+                    existing.Adi = kullanici.Adi;
+                    existing.Soyadi = kullanici.Soyadi;
+                    existing.Email = kullanici.Email;
+                    existing.Telefon = kullanici.Telefon;
+                    existing.Sifre = kullanici.Sifre;
+                    existing.AktifMi = kullanici.AktifMi;
+                    existing.RolId = kullanici.RolId;
+                    existing.KullaniciAdi = kullanici.KullaniciAdi;
+
+                    _service.Update(existing);
                     await _service.SaveAsync();
                     return RedirectToAction(nameof(Index));
                 }
-                catch
+                catch (Exception ex)
                 {
-                    ModelState.AddModelError("", "Hata Oluştu");
+                    ModelState.AddModelError("", $"Hata Oluştu: {ex.Message}");
                 }
             }
             ViewBag.RolId = new SelectList(await _serviceRol.GetAllAsync(), "Id", "Adi");
@@ -96,7 +116,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
         }
    
         // GET: UsersController/Delete/5
-        public async Task<ActionResult> DeleteAsync(int id)
+        public async Task<ActionResult> Delete(int id)
         {
             var model = await _service.FindAsync(id);
             return View(model);
@@ -105,7 +125,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
         // POST: UsersController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> DeleteAsync(int id, Kullanici kullanici)
+        public async Task<ActionResult> Delete(int id, Kullanici kullanici)
         {
 
             try
@@ -120,5 +140,6 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
                 return View();
             }
         }
+       
     }
 }

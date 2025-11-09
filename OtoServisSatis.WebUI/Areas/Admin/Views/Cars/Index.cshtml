@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<OtoServisSatis.Entities.Arac>
 
 @{
-    ViewData["Title"] = "ARAÇlar";
+    ViewData["Title"] = "Araçlar";
 }
 
 <h1>Araçlar</h1>
@@ -13,7 +13,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.MarkaId)
+                Marka
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Renk)
@@ -36,14 +36,18 @@
             <th>
                 @Html.DisplayNameFor(model => model.Notlar)
             </th>
-            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.Resim1)
+            </th>
+            <th>            
+            </th>
         </tr>
     </thead>
     <tbody>
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.MarkaId)
+                @(item.Marka?.Adi ?? "Marka Yok")
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Renk)
@@ -65,6 +69,16 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Notlar)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.Resim1))
+                {
+                    <img src="/Img/Cars/@item.Resim1" alt="Araç Resmi" height="60" width="100" style="object-fit: cover;" />
+                }
+                else
+                {
+                    <span class="text-muted">Resim Yok</span>
+                }
             </td>
             <td>
                     <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |

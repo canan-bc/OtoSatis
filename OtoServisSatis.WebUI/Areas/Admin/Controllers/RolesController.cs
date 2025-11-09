@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OtoServisSatis.Entities;
@@ -8,7 +9,7 @@ namespace OtoServisSatis.WebUI.Areas.Admin.Controllers
 {
 
 
-    [Area("Admin")]
+    [Area("Admin"),Authorize]
 
 
 

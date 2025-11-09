@@ -11,7 +11,7 @@ namespace OtoServisSatis.Entities
     public class Musteri:IEntity
     {
         public int Id { get; set; }
-        [Display(Name = "Araç NO")]
+        [Display(Name = "Araç ")]
         public int AracId { get; set; }
         [StringLength(50)]
         [Display(Name = "Adı"), Required(ErrorMessage = "{0}Boş Bırakılamaz")]
@@ -29,6 +29,7 @@ namespace OtoServisSatis.Entities
         [StringLength(15)]
         public string? Telefon { get; set; }
 
+        [Display(Name = "Notlar ")]
         public string Notlar { get; set; }
         public Arac? Arac { get; set; }
 
