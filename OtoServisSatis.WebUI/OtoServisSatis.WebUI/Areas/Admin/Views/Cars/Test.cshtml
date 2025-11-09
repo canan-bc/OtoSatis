@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Test Sayfası";
+}
+
+<h1>Test Sayfası</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Basit Test Formu</h3>
+        <form method="post" action="/Admin/Cars/Create">
+            <div class="form-group mb-3">
+                <label>Test Input 1</label>
+                <input type="text" name="test1" class="form-control" placeholder="Test 1" />
+            </div>
+            
+            <div class="form-group mb-3">
+                <label>Test Input 2</label>
+                <input type="text" name="test2" class="form-control" placeholder="Test 2" />
+            </div>
+            
+            <div class="form-group mb-3">
+                <input type="submit" value="Test Submit" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+    
+    <div class="col-md-6">
+        <h3>Debug Bilgileri</h3>
+        <p><strong>Sayfa Yüklendi:</strong> @DateTime.Now</p>
+        <p><strong>URL:</strong> @Context.Request.Path</p>
+        <p><strong>Method:</strong> @Context.Request.Method</p>
+        
+        <h4>Test Linkler</h4>
+        <a href="/Admin/Cars" class="btn btn-info">Araçlar Listesi</a>
+        <a href="/Admin/Cars/Create" class="btn btn-warning">Create Sayfası</a>
+    </div>
+</div>
+
+<script>
+console.log('Test sayfası yüklendi');
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM yüklendi');
+    
+    // Form submit olayını yakala
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('Form submit edildi!');
+            alert('Form submit edildi!');
+        });
+    }
+    
+    // Input click olaylarını yakala
+    const inputs = document.querySelectorAll('input[type="text"]');
+    inputs.forEach(function(input, index) {
+        input.addEventListener('click', function() {
+            console.log('Input ' + (index + 1) + ' tıklandı');
+        });
+        
+        input.addEventListener('focus', function() {
+            console.log('Input ' + (index + 1) + ' focus oldu');
+        });
+    });
+});
+</script>
+

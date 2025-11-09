@@ -1,0 +1,88 @@
+﻿@model OtoServisSatis.Entities.Arac
+
+@{
+    ViewData["Title"] = "Araç Ekle";
+    Layout = "../Shared/_AdminLayout.cshtml";
+}
+
+<h1>Araç Ekle</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="MarkaId" class="form-label"></label>
+                <select asp-for="MarkaId" class="form-select" asp-items="ViewBag.MarkaId">
+                    <option value="">Seçiniz</option>
+                </select>
+                <span asp-validation-for="MarkaId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Renk" class="form-label"></label>
+                <input asp-for="Renk" class="form-control" />
+                <span asp-validation-for="Renk" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Modeli" class="form-label"></label>
+                <input asp-for="Modeli" class="form-control" />
+                <span asp-validation-for="Modeli" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="KasaTipi" class="form-label"></label>
+                <input asp-for="KasaTipi" class="form-control" />
+                <span asp-validation-for="KasaTipi" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ModelYili" class="form-label"></label>
+                <input asp-for="ModelYili" class="form-control" type="number" />
+                <span asp-validation-for="ModelYili" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Fiyati" class="form-label"></label>
+                <input asp-for="Fiyati" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Fiyati" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" asp-for="SatistaMi" />
+                <label class="form-check-label" asp-for="SatistaMi"></label>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notlar" class="form-label"></label>
+                <textarea asp-for="Notlar" class="form-control"></textarea>
+                <span asp-validation-for="Notlar" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Resim 1</label>
+                <input name="Resim1" class="form-control" type="file" accept="image/*"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Resim 2</label>
+                <input name="Resim2" class="form-control" type="file" accept="image/*"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Resim 3</label>
+                <input name="Resim3" class="form-control" type="file" accept="image/*"/>
+            </div>
+
+
+            <div class="form-group mt-2">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">İptal</a> 
+
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
